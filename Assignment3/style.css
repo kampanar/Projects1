@@ -1,0 +1,433 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* CSS Variables for a dazzling scientific theme */
+:root {
+    --bg-gradient-start: #ff758c; /* Vibrant Pink */
+    --bg-gradient-end: #ff7eb3;   /* Lighter Pink */
+    --calc-bg: #fdfdfd; /* Off-white for calculator body */
+    --display-bg: #2a2a2a; /* Dark grey for display */
+    --display-text-prev: #b0c4de; /* Light blue-grey for previous operand */
+    --display-text-curr: #e0f2f7; /* Very light blue for current operand */
+
+    --num-btn-bg: #e2f2f5; /* Light aqua-grey for number buttons */
+    --num-btn-hover: #d2e4e8;
+    --op-btn-bg: #6a0572; /* Dark Purple for standard operators */
+    --op-btn-hover: #8e2de2; /* Lighter Purple */
+    --scientific-btn-bg: #2196f3; /* Blue for scientific functions */
+    --scientific-btn-hover: #1976d2;
+    --clear-btn-bg: #f44336; /* Red for clear button */
+    --clear-btn-hover: #d32f2f;
+    --equals-btn-bg: #4caf50; /* Green for equals button */
+    --equals-btn-hover: #388e3c;
+    --decimal-btn-bg: #c5d7dc; /* Slightly darker grey for decimal */
+    --decimal-btn-hover: #b6c4c9;
+
+    --shadow-subtle: rgba(0, 0, 0, 0.08);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+    --shadow-strong: rgba(0, 0, 0, 0.3);
+    --error-color: #ff3b3b; /* Bright red for errors */
+
+    --font-display: 'Orbitron', monospace;
+    --font-buttons: 'Nunito', sans-serif;
+}
+
+/* Basic Reset & Body Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-buttons);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+    color: var(--text-color-dark);
+}
+
+/* Dynamic Background Animation */
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        var(--bg-gradient-start),
+        var(--bg-gradient-end),
+        var(--secondary-color-start), /* Reusing secondary from prev assignment for background flair */
+        var(--secondary-color-end)
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    z-index: -1;
+}
+
+/* Calculator Container */
+.calculator-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    animation: fadeInFloat 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.app-title {
+    font-family: var(--font-buttons);
+    font-size: 2.8rem;
+    font-weight: 800; /* Bolder for impact */
+    color: white;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    letter-spacing: -0.5px;
+}
+.app-title .emoji {
+    font-size: 2.2rem;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    transform-origin: center;
+}
+.app-title .emoji.wave {
+    animation-name: emojiWave;
+    animation-delay: 0.2s;
+}
+.app-title .emoji.sparkle {
+    animation-name: emojiSparkle;
+    animation-delay: 0.4s;
+}
+
+/* Calculator Body */
+.calculator {
+    background-color: var(--calc-bg);
+    border-radius: 25px;
+    box-shadow: 0 15px 40px var(--shadow-strong);
+    padding: 25px;
+    width: 450px; /* Wider for more scientific buttons */
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Subtle inner border */
+}
+
+/* Display */
+.display {
+    background-color: var(--display-bg);
+    height: 130px; /* Taller for two lines of text */
+    border-radius: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    word-wrap: break-word;
+    word-break: all;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+    text-align: right;
+}
+
+.previous-operand {
+    color: var(--display-text-prev);
+    font-family: var(--font-display);
+    font-size: 1.3rem; /* Slightly smaller for previous */
+    min-height: 1.5em; /* Ensure space even when empty */
+    line-height: 1.2;
+    opacity: 0.8;
+    max-width: 100%; /* Prevent overflow */
+    white-space: nowrap; /* Keep on one line */
+    overflow: hidden; /* Hide overflow */
+    text-overflow: ellipsis; /* Add ellipsis */
+}
+
+.current-operand {
+    color: var(--display-text-curr);
+    font-family: var(--font-display);
+    font-size: 3rem; /* Adjusted for scientific numbers */
+    min-height: 1.2em; /* Ensure space even when empty */
+    line-height: 1;
+    transition: color 0.2s ease; /* For error state */
+    max-width: 100%; /* Prevent overflow */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* Error state animation for display */
+.display.error .current-operand {
+    color: var(--error-color);
+    animation: shakeDisplay 0.4s ease-in-out;
+}
+.display.clear-animation {
+    animation: clearFlash 0.3s ease-out;
+}
+
+
+/* Buttons Grid */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 columns for scientific buttons */
+    gap: 15px;
+}
+
+.buttons-grid button {
+    background-color: var(--num-btn-bg);
+    border: none;
+    border-radius: 12px;
+    padding: 15px 0;
+    font-size: 1.6rem; /* Slightly smaller for more buttons */
+    font-family: var(--font-buttons);
+    font-weight: 700;
+    color: var(--text-color-dark);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.39, 0.575, 0.565, 1); /* Smooth, slightly bouncy transition */
+    box-shadow: 0 4px 10px var(--shadow-subtle), inset 0 -3px 0 rgba(0,0,0,0.1); /* 3D effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Specific Button Styles */
+.buttons-grid button.span-two {
+    grid-column: span 2;
+}
+.buttons-grid button.span-two-horizontal { /* For equals button to span 2 horizontally and vertically */
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+
+.buttons-grid button:hover {
+    transform: translateY(-3px) scale(1.02) rotate(1deg); /* Slight rotation on hover */
+    box-shadow: 0 8px 20px var(--shadow-medium), inset 0 -4px 0 rgba(0,0,0,0.15);
+    filter: brightness(1.05);
+}
+.buttons-grid button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 5px var(--shadow-subtle), inset 0 -1px 0 rgba(0,0,0,0.05);
+    filter: brightness(0.95);
+}
+
+
+.operator-btn {
+    background: linear-gradient(135deg, var(--op-btn-bg), #d16b6b); /* Red-purple gradient */
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    font-size: 1.4rem;
+}
+.operator-btn:hover {
+    background: linear-gradient(135deg, var(--op-btn-hover), #e68a8a);
+}
+
+.scientific-btn {
+    background: linear-gradient(135deg, var(--scientific-btn-bg), #60d2ff); /* Blue-cyan gradient */
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    font-size: 1.2rem;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+.scientific-btn:hover {
+    background: linear-gradient(135deg, var(--scientific-btn-hover), #4dd0e1);
+}
+.scientific-btn sub, .scientific-btn sup {
+    font-size: 0.6em; /* Adjust superscript/subscript size */
+    vertical-align: super;
+}
+.scientific-btn sub {
+    vertical-align: sub;
+}
+.scientific-btn[data-scientific="sqrt"] { font-size: 1.8rem; } /* Larger sqrt symbol */
+.scientific-btn[data-scientific="factorial"] { font-size: 1.8rem; } /* Larger factorial symbol */
+.scientific-btn[data-scientific="pi"], .scientific-btn[data-scientific="e"] { font-size: 1.6rem; } /* Pi and e as single characters */
+.scientific-btn[data-scientific="plusminus"] { font-size: 1.8rem; }
+
+
+.clear-btn {
+    background: linear-gradient(135deg, var(--clear-btn-bg), #ff8a80);
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    font-size: 1.6rem;
+}
+.clear-btn:hover {
+    background: linear-gradient(135deg, var(--clear-btn-hover), #ff6b6b);
+}
+.clear-btn .emoji {
+    font-size: 1.4rem;
+}
+
+.equals-btn {
+    background: linear-gradient(135deg, var(--equals-btn-bg), #81c784);
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    font-size: 2rem; /* Larger equals sign */
+}
+.equals-btn:hover {
+    background: linear-gradient(135deg, var(--equals-btn-hover), #66bb6a);
+}
+
+.buttons-grid button[data-decimal] {
+    background-color: var(--decimal-btn-bg);
+}
+.buttons-grid button[data-decimal]:hover {
+    background-color: var(--decimal-btn-hover);
+}
+
+
+/* Animations */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes emojiWave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    75% { transform: rotate(-15deg); }
+}
+
+@keyframes emojiSparkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15) rotate(5deg); opacity: 0.8; }
+}
+
+@keyframes shakeDisplay {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+@keyframes clearFlash {
+    0% { background-color: rgba(255, 255, 255, 0.8); }
+    50% { background-color: rgba(255, 255, 255, 0.4); }
+    100% { background-color: var(--display-bg); }
+}
+
+
+/* Responsive Design */
+@media (max-width: 550px) {
+    .calculator {
+        width: 100%;
+        max-width: 350px;
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .app-title {
+        font-size: 2.2rem;
+        gap: 10px;
+    }
+    .app-title .emoji {
+        font-size: 1.8rem;
+    }
+
+    .display {
+        height: 110px;
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .previous-operand {
+        font-size: 1.1rem;
+    }
+
+    .current-operand {
+        font-size: 2.5rem;
+    }
+
+    .buttons-grid {
+        gap: 10px;
+        grid-template-columns: repeat(5, 1fr); /* Keep 5 columns if possible */
+    }
+
+    .buttons-grid button {
+        padding: 12px 0;
+        font-size: 1.3rem; /* Adjusted for smaller screens */
+        border-radius: 10px;
+    }
+    .operator-btn, .scientific-btn {
+        font-size: 1.1rem;
+    }
+    .clear-btn {
+        font-size: 1.3rem;
+    }
+    .clear-btn .emoji {
+        font-size: 1.1rem;
+    }
+    .equals-btn {
+        font-size: 1.8rem;
+    }
+    .scientific-btn[data-scientific="sqrt"], .scientific-btn[data-scientific="factorial"] { font-size: 1.5rem; }
+    .scientific-btn[data-scientific="pi"], .scientific-btn[data-scientific="e"] { font-size: 1.3rem; }
+    .scientific-btn[data-scientific="plusminus"] { font-size: 1.5rem; }
+}
+
+@media (max-width: 380px) {
+    .calculator {
+        max-width: 300px;
+        padding: 12px;
+    }
+    .app-title {
+        font-size: 1.8rem;
+        gap: 8px;
+    }
+    .app-title .emoji {
+        font-size: 1.5rem;
+    }
+    .display {
+        height: 90px;
+        padding: 8px;
+    }
+    .previous-operand {
+        font-size: 0.9rem;
+    }
+    .current-operand {
+        font-size: 2rem;
+    }
+    .buttons-grid {
+        gap: 8px;
+    }
+    .buttons-grid button {
+        padding: 10px 0;
+        font-size: 1.2rem;
+    }
+    .operator-btn, .scientific-btn {
+        font-size: 1rem;
+    }
+    .clear-btn {
+        font-size: 1.2rem;
+    }
+    .clear-btn .emoji {
+        font-size: 1rem;
+    }
+    .equals-btn {
+        font-size: 1.5rem;
+    }
+    .scientific-btn[data-scientific="sqrt"], .scientific-btn[data-scientific="factorial"] { font-size: 1.3rem; }
+    .scientific-btn[data-scientific="pi"], .scientific-btn[data-scientific="e"] { font-size: 1.2rem; }
+    .scientific-btn[data-scientific="plusminus"] { font-size: 1.3rem; }
+}

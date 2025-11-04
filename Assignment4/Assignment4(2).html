@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Info Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset & Body Styling */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a8c0ff, #3f2b96); /* Default cool gradient */
+            transition: background-color 1s ease-in-out, background-image 1s ease-in-out;
+            overflow: hidden; /* Hide overflowing animations */
+        }
+
+        /* Weather Card Container */
+        .weather-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            color: #333;
+            max-width: 350px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Weather Info Styling */
+        .location {
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .temperature {
+            font-size: 4em;
+            font-weight: 600;
+            margin: 10px 0;
+            color: #e74c3c;
+        }
+
+        .condition {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #34495e;
+            text-transform: capitalize;
+        }
+
+        /* Refresh Button */
+        .refresh-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            outline: none;
+        }
+
+        .refresh-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .refresh-btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- Dynamic Backgrounds & Animations --- */
+
+        /* Sunny Day */
+        body.sunny {
+            background: linear-gradient(135deg, #87ceeb, #ffeb3b); /* Sky blue to sun yellow */
+        }
+
+        .weather-card.sunny .animation-container {
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: #ffeb3b; /* Sun color */
+            border-radius: 50%;
+            box-shadow: 0 0 40px 15px rgba(255, 235, 59, 0.7);
+            animation: sunGlow 3s infinite alternate ease-in-out;
+            z-index: 1; /* Below text */
+        }
+
+        @keyframes sunGlow {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 40px 15px rgba(255, 235, 59, 0.7);
+            }
+            100% {
+                transform: scale(1.05);
+                box-shadow: 0 0 50px 20px rgba(255, 235, 59, 0.9);
+            }
+        }
+
+        /* Cloudy Day */
+        body.cloudy {
+            background: linear-gradient(135deg, #bdc3c7, #2c3e50); /* Light gray to dark blue-gray */
+        }
+        body.overcast {
+             background: linear-gradient(135deg, #95a5a6, #34495e); /* Darker gray */
+        }
+
+
+        /* Rain/Drizzle */
+        body.rainy, body.drizzle {
+            background: linear-gradient(135deg, #6c7a89, #2c3e50); /* Darker blue-gray */
+        }
+
+        .weather-card.cloudy .animation-container,
+        .weather-card.overcast .animation-container,
+        .weather-card.rainy .animation-container,
+        .weather-card.drizzle .animation-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Cloud Animation */
+        .cloud {
+            background: #f0f0f0;
+            border-radius: 100px;
+            position: absolute;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: moveClouds linear infinite;
+        }
+
+        .cloud:nth-child(1) {
+            width: 120px;
+            height: 50px;
+            top: 20%;
+            left: -10%;
+            opacity: 0.8;
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+        .cloud:nth-child(1)::before, .cloud:nth-child(1)::after {
+            content: '';
+            position: absolute;
+            background: #f0f0f0;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            top: -30px;
+            left: 20px;
+        }
+        .cloud:nth-child(1)::after {
+            width: 50px;
+            height: 50px;
+            top: -10px;
+            left: 60px;
+        }
+
+        .cloud:nth-child(2) {
+            width: 100px;
+            height: 40px;
+            top: 50%;
+            left: -20%;
+            opacity: 0.7;
+            animation-duration: 30s;
+            animation-delay: 5s;
+        }
+         .cloud:nth-child(2)::before, .cloud:nth-child(2)::after {
+            content: '';
+            position: absolute;
+            background: #f0f0f0;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            top: -25px;
+            left: 15px;
+        }
+        .cloud:nth-child(2)::after {
+            width: 40px;
+            height: 40px;
+            top: -5px;
+            left: 50px;
+        }
+
+        .cloud:nth-child(3) {
+            width: 150px;
+            height: 60px;
+            top: 70%;
+            left: -30%;
+            opacity: 0.9;
+            animation-duration: 20s;
+            animation-delay: 10s;
+        }
+        .cloud:nth-child(3)::before, .cloud:nth-child(3)::after {
+            content: '';
+            position: absolute;
+            background: #f0f0f0;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            top: -35px;
+            left: 25px;
+        }
+        .cloud:nth-child(3)::after {
+            width: 60px;
+            height: 60px;
+            top: -15px;
+            left: 70px;
+        }
+
+        @keyframes moveClouds {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); } /* Move fully across the card */
+        }
+
+
+        /* Snowy Day */
+        body.snowy {
+            background: linear-gradient(135deg, #e0eafc, #b6ccf2); /* Light blue to soft white */
+        }
+        .weather-card.snowy .animation-container {
+             position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fallSnow linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fallSnow {
+            0% { transform: translateY(-10%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+
+        /* Thunderstorm */
+        body.thunderstorm {
+            background: linear-gradient(135deg, #4b6cb7, #182848); /* Dark stormy blue */
+        }
+
+         /* Foggy/Haze */
+         body.foggy, body.haze {
+            background: linear-gradient(135deg, #e0e0e0, #a0a0a0); /* Misty gray */
+         }
+
+
+    </style>
+</head>
+<body>
+    <div class="weather-card" id="weatherCard">
+        <div class="animation-container">
+            <!-- Animations will be injected here by JS or handled by CSS classes -->
+        </div>
+        <h2 class="location" id="location">Loading...</h2>
+        <p class="temperature" id="temperature">--°C</p>
+        <p class="condition" id="condition">Fetching weather...</p>
+        <button class="refresh-btn" id="refreshBtn">Refresh Weather</button>
+    </div>
+
+    <script>
+        const weatherData = [
+            { location: "London", temperature: "15°C", condition: "Cloudy", type: "cloudy" },
+            { location: "New York", temperature: "22°C", condition: "Sunny", type: "sunny" },
+            { location: "Paris", temperature: "18°C", condition: "Drizzle", type: "drizzle" },
+            { location: "Tokyo", temperature: "8°C", condition: "Snowy", type: "snowy" },
+            { location: "Sydney", temperature: "28°C", condition: "Sunny", type: "sunny" },
+            { location: "Berlin", temperature: "12°C", condition: "Overcast", type: "overcast" },
+            { location: "Rome", temperature: "20°C", condition: "Sunny", type: "sunny" },
+            { location: "Moscow", temperature: "-5°C", condition: "Snowy", type: "snowy" },
+            { location: "Cairo", temperature: "30°C", condition: "Sunny", type: "sunny" },
+            { location: "Mumbai", temperature: "25°C", condition: "Rainy", type: "rainy" },
+            { location: "Rio", temperature: "32°C", condition: "Sunny", type: "sunny" },
+            { location: "Beijing", temperature: "10°C", condition: "Foggy", type: "foggy" }
+        ];
+
+        let currentIndex = 0;
+
+        const weatherCard = document.getElementById('weatherCard');
+        const locationElement = document.getElementById('location');
+        const temperatureElement = document.getElementById('temperature');
+        const conditionElement = document.getElementById('condition');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        function updateWeatherCard() {
+            const data = weatherData[currentIndex];
+
+            // Update text content
+            locationElement.textContent = data.location;
+            temperatureElement.textContent = data.temperature;
+            conditionElement.textContent = data.condition;
+
+            // Clean previous classes and animations
+            document.body.className = ''; // Remove all body classes
+            weatherCard.className = 'weather-card'; // Reset card classes
+            const animationContainer = weatherCard.querySelector('.animation-container');
+            if (animationContainer) {
+                animationContainer.innerHTML = ''; // Clear existing animations
+            }
+
+
+            // Apply new classes for background and animations
+            document.body.classList.add(data.type);
+            weatherCard.classList.add(data.type);
+
+            // Conditional animations
+            if (data.type === 'sunny') {
+                // Sun animation is handled by CSS on .weather-card.sunny .animation-container
+                // No need to inject extra HTML here, it's a single element styled to be the sun.
+            } else if (data.type === 'cloudy' || data.type === 'overcast' || data.type === 'rainy' || data.type === 'drizzle' || data.type === 'foggy' || data.type === 'haze') {
+                 // Clouds
+                 animationContainer.innerHTML = `
+                    <div class="cloud"></div>
+                    <div class="cloud"></div>
+                    <div class="cloud"></div>
+                 `;
+                 if (data.type === 'rainy' || data.type === 'drizzle') {
+                    // Inject rain drops (simple dots for now, more complex could be SVG paths or images)
+                    for (let i = 0; i < 30; i++) {
+                        const rainDrop = document.createElement('div');
+                        rainDrop.className = 'rain-drop';
+                        rainDrop.style.left = `${Math.random() * 100}%`;
+                        rainDrop.style.animationDuration = `${0.5 + Math.random() * 0.5}s`;
+                        rainDrop.style.animationDelay = `${Math.random() * 2}s`;
+                        animationContainer.appendChild(rainDrop);
+                    }
+                    // Add CSS for rain drops dynamically
+                    const style = document.createElement('style');
+                    style.innerHTML = `
+                        .rain-drop {
+                            position: absolute;
+                            width: 2px;
+                            height: 10px;
+                            background: rgba(100, 149, 237, 0.8); /* CornflowerBlue */
+                            border-radius: 50%;
+                            animation: fallRain linear infinite;
+                            z-index: 2;
+                        }
+                        @keyframes fallRain {
+                            0% { transform: translateY(-100%); opacity: 0.5; }
+                            100% { transform: translateY(150%); opacity: 0; }
+                        }
+                    `;
+                    animationContainer.appendChild(style);
+                 }
+            } else if (data.type === 'snowy') {
+                // Snowflakes
+                for (let i = 0; i < 50; i++) {
+                    const snowflake = document.createElement('div');
+                    snowflake.className = 'snowflake';
+                    snowflake.style.width = `${Math.random() * 4 + 2}px`;
+                    snowflake.style.height = snowflake.style.width;
+                    snowflake.style.left = `${Math.random() * 100}%`;
+                    snowflake.style.animationDuration = `${5 + Math.random() * 5}s`;
+                    snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                    animationContainer.appendChild(snowflake);
+                }
+            }
+
+            // Move to the next weather data for the next refresh
+            currentIndex = (currentIndex + 1) % weatherData.length;
+        }
+
+        // Event Listener for Refresh Button
+        refreshBtn.addEventListener('click', updateWeatherCard);
+
+        // Initial load
+        updateWeatherCard();
+    </script>
+</body>
+</html>

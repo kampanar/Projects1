@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Scientific Calc-U-Magic! ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div> <!-- Animated background layer -->
+
+    <div class="calculator-container">
+        <h1 class="app-title">
+            <span class="emoji wave">🔬</span>
+            Sci-Calc Magic!
+            <span class="emoji sparkle">📊</span>
+        </h1>
+
+        <div class="calculator">
+            <div class="display">
+                <div class="previous-operand" data-previous-operand></div>
+                <div class="current-operand" data-current-operand>0</div>
+            </div>
+            <div class="buttons-grid">
+                <!-- Scientific Functions Row 1 -->
+                <button data-scientific="sin" class="scientific-btn">sin</button>
+                <button data-scientific="cos" class="scientific-btn">cos</button>
+                <button data-scientific="tan" class="scientific-btn">tan</button>
+                <button data-scientific="log" class="scientific-btn">log</button>
+                <button data-scientific="ln" class="scientific-btn">ln</button>
+
+                <!-- Scientific Functions Row 2 -->
+                <button data-scientific="sqrt" class="scientific-btn">√</button>
+                <button data-operator value="^" class="operator-btn">x<sup>y</sup></button>
+                <button data-scientific="pi" class="scientific-btn">π</button>
+                <button data-scientific="e" class="scientific-btn">e</button>
+                <button data-scientific="factorial" class="scientific-btn">x!</button>
+
+                <!-- Basic Operators & Numbers -->
+                <button data-clear class="clear-btn">C <span class="emoji">🧹</span></button>
+                <button data-delete class="operator-btn"><i class="fas fa-backspace"></i></button>
+                <button data-scientific="plusminus" class="scientific-btn">+/-</button>
+                <button data-operator value="÷" class="operator-btn">÷</button>
+                <button data-operator value="*" class="operator-btn">×</button>
+
+
+                <button data-number>7</button>
+                <button data-number>8</button>
+                <button data-number>9</button>
+                <button data-operator value="-" class="operator-btn">-</button>
+                <button data-number>4</button>
+
+                <button data-number>5</button>
+                <button data-number>6</button>
+                <button data-operator value="+" class="operator-btn">+</button>
+                <button data-number>1</button>
+                <button data-number>2</button>
+
+                <button data-number>3</button>
+                <button data-number class="span-two">0</button>
+                <button data-decimal>.</button>
+                <button data-equals class="equals-btn span-two-horizontal">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

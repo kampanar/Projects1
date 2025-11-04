@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Dynamic To-Do List with Dates & Times 🌟</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <h1 class="app-title">
+            <span class="emoji bounce">🗓️</span>
+            My Ultimate To-Do List
+            <span class="emoji rotate">⏰</span>
+        </h1>
+
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="What amazing task will you conquer next? ✨" autofocus>
+            <div class="datetime-inputs">
+                <input type="date" id="taskDate" aria-label="Task Date">
+                <input type="time" id="taskStartTime" aria-label="Start Time">
+                <input type="time" id="taskEndTime" aria-label="End Time">
+            </div>
+            <button id="addTaskBtn" aria-label="Add new task">
+                <i class="fas fa-plus icon-add"></i>
+            </button>
+        </div>
+
+        <ul id="taskList" class="task-list">
+            <!-- Tasks will be dynamically added here by JavaScript -->
+            <li id="noTasksMessage" class="no-tasks-message">
+                <span class="emoji wave">👋</span>
+                <p>Looks like you're all caught up! Time to relax or add a new goal! 🎯</p>
+            </li>
+        </ul>
+
+        <div class="footer-actions">
+            <button id="clearCompletedBtn" class="action-btn secondary-btn" aria-label="Clear completed tasks">
+                <i class="fas fa-magic"></i> Clear Completed
+            </button>
+            <button id="clearAllBtn" class="action-btn danger-btn" aria-label="Clear all tasks">
+                <i class="fas fa-bomb"></i> Clear All
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
